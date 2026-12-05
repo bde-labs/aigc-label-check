@@ -1,0 +1,13 @@
+carrier[0] container=jpeg-exif form=bare
+carrier[1] container=heif form=none
+ERROR carrier[0] wrong-location expected="EXIF UserComment" got="EXIF Software"
+WARNING carrier[0] form-differs-from-guide expected=wrapped got=bare
+WARNING carrier[0] unknown-key ExtraTag
+ERROR carrier[0] not-string Label got=number
+WARNING carrier[0] charset ContentProducer offending=U+005C
+ERROR carrier[0] first-write-mismatch ContentPropagator!=ContentProducer
+ERROR carrier[0] first-write-mismatch PropagateID!=ProduceID
+ERROR carrier[1] unknown-container heif
+ERROR carrier[1] not-json invalid-json
+ERROR file multiple-labels carriers=2 (expected at most 1)
+summary status=FAIL carriers=2 errors=7 warnings=3

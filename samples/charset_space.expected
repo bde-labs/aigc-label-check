@@ -1,0 +1,3 @@
+carrier[0] container=pdf form=bare
+WARNING carrier[0] charset ContentProducer offending=U+0020
+summary status=PASS carriers=1 errors=0 warnings=1
