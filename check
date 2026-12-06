@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+python3 -B -m unittest discover -s tests
+for name in clean_bare clean_wrapped wrapped_on_bare_container bad_label_4 charset_space missing_propagate_id multi_and_errors; do
+    status=0
+    if [ "$name" = multi_and_errors ]; then
+        output=$(python3 -B -m aigc_label_check.cli --labels "samples/$name.json" --first-write) || status=$?
+    else
+        output=$(python3 -B -m aigc_label_check.cli --labels "samples/$name.json") || status=$?
+    fi
+    case "$name" in bad_label_4|missing_propagate_id|multi_and_errors) expected_status=1 ;; *) expected_status=0 ;; esac
+    [ "$status" -eq "$expected_status" ]
+    [ "$output" = "$(cat "samples/$name.expected")" ]
+done
+for arg in missing absent; do
+    status=0
+    if [ "$arg" = missing ]; then
+        python3 -B -m aigc_label_check.cli >/dev/null 2>/dev/null || status=$?
+    else
+        python3 -B -m aigc_label_check.cli --labels samples/nonexistent.json >/dev/null 2>/dev/null || status=$?
+    fi
+    [ "$status" -eq 2 ]
+done

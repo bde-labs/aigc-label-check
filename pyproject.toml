@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aigc-label-check"
+version = "0.1.0"
+description = "Offline linter for saved GB 45438-2025 AI-content metadata label strings and carrier locations."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+keywords = ["aigc", "gb-45438", "metadata", "provenance", "linter", "cli"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.scripts]
+aigc-label-check = "aigc_label_check.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/aigc-label-check"
+Repository = "https://github.com/bde-labs/aigc-label-check"
+Issues = "https://github.com/bde-labs/aigc-label-check/issues"
+
+[tool.setuptools.packages.find]
+include = ["aigc_label_check*"]

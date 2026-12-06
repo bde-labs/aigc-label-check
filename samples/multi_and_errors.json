@@ -1,0 +1,12 @@
+[
+  {
+    "container": "jpeg-exif",
+    "location": "EXIF Software",
+    "value": "{\"Label\":1,\"ContentProducer\":\"Synth\\\\Alpha\",\"ProduceID\":\"prod-0001\",\"ReservedCode1\":\"\",\"ContentPropagator\":\"SynthDist-Beta\",\"PropagateID\":\"prop-0002\",\"ReservedCode2\":\"\",\"ExtraTag\":\"v1\"}"
+  },
+  {
+    "container": "heif",
+    "location": "custom",
+    "value": "not json at all"
+  }
+]
